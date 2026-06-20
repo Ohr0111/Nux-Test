@@ -1,11 +1,11 @@
 import { faker } from '@faker-js/faker';
-import { prisma } from '../app/lib/prisma';
+import { prisma } from '../server/utils/prisma';
 
 async function main() {
 
     await prisma.product.deleteMany();
 
-    const products = Array.from({ length: 350 }).map(() => ({
+    const products = Array.from({ length: 1000 }).map(() => ({
         name: faker.commerce.productName(),
         description: faker.commerce.productDescription(),
         price: parseFloat(faker.commerce.price({ min: 0.50, max: 1000 })),

@@ -1,0 +1,28 @@
+import { z } from 'zod';
+
+const productBaseSchema = z.object({
+  name: z.string().min(1, 'Product name is required'),
+  description: z.string().optional(),
+  price: z.number().nonnegative('Price must be greater than 0'),
+  stock: z.number().int().nonnegative('Stock must be greater than 0'),
+  category: z.string().min(1, 'Product category is required'),
+  imageUrl: z.string().url().optional(),
+  isPublic: z.boolean().default(true),
+});
+
+export const createProductSchema = productBaseSchema;
+export const updateProductSchema = productBaseSchema.partial();
+
+export const productQuerySchema = z.object({
+  page: z.coerce.number().int().positive().default(1),
+  limit: z.coerce.number().int().positive().default(10),
+  search: z.string().optional(),
+  category: z.string().optional(),
+  minPrice: z.coerce.number().nonnegative().optional(),
+  maxPrice: z.coerce.number().nonnegative().optional(),
+  isPublic: z.enum(['true', 'false']).transform(val => val === 'true').optional(),
+});
+
+export type CreateProductInput = z.infer<typeof createProductSchema>;
+export type UpdateProductInput = z.infer<typeof updateProductSchema>;
+export type ProductQuery = z.infer<typeof productQuerySchema>;
