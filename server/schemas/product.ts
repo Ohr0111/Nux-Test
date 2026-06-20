@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { apiQuerySchema } from './api_schema';
 
 const productBaseSchema = z.object({
   name: z.string().min(1, 'Product name is required'),
@@ -13,9 +14,7 @@ const productBaseSchema = z.object({
 export const createProductSchema = productBaseSchema;
 export const updateProductSchema = productBaseSchema.partial();
 
-export const productQuerySchema = z.object({
-  page: z.coerce.number().int().positive().default(1),
-  limit: z.coerce.number().int().positive().default(10),
+export const productFilterSchema = z.object({
   search: z.string().optional(),
   category: z.string().optional(),
   minPrice: z.coerce.number().nonnegative().optional(),
@@ -23,6 +22,9 @@ export const productQuerySchema = z.object({
   isPublic: z.enum(['true', 'false']).transform(val => val === 'true').optional(),
 });
 
+export const productQueryListSchema = apiQuerySchema.merge(productFilterSchema);
+
 export type CreateProductInput = z.infer<typeof createProductSchema>;
 export type UpdateProductInput = z.infer<typeof updateProductSchema>;
-export type ProductQuery = z.infer<typeof productQuerySchema>;
+export type productFilter = z.infer<typeof productFilterSchema>;
+export type ProductQueryList = z.infer<typeof productQueryListSchema>;
