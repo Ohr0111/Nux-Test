@@ -31,7 +31,7 @@ export async function getAllProducts(queryFilters: ProductQueryList): Promise<IP
     const filters_: any = {};
     
     queryFilters.search ? filters_.name = { contains: queryFilters.search, mode: 'insensitive' } : null;
-    queryFilters.category ? filters_.category = queryFilters.category : null;
+    queryFilters.category ? filters_.category = { contains: queryFilters.category, mode: 'insensitive' } : null;
 
     if (queryFilters.minPrice !== undefined || queryFilters.maxPrice !== undefined) {
         filters_.price = {};

@@ -4,7 +4,6 @@
       <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
           <h1 class="text-2xl font-bold text-gray-900">Product Management</h1>
-          <p class="text-sm text-gray-500 mt-1">Manage your products from this dashboard</p>
         </div>
         <button
           @click="openCreateModal"
@@ -229,7 +228,11 @@
 
   async function loadProducts() {
     if (filters.minPrice && filters.maxPrice && filters.minPrice > filters.maxPrice) {
-      showToastMessage('Minimum price cannot be greater than maximum price', 'error')
+      showToastMessage(
+        toast, 
+        'Minimum price cannot be greater than maximum price', 
+        'error'
+      )
       filters.minPrice = undefined
       return
     }
@@ -245,7 +248,7 @@
         isPublic: filters.isPublic,
       })
     } catch (e) {
-      showToastMessage('Failed to load products', 'error')
+      showToastMessage(toast, 'Failed to load products', 'error')
     }
   }
 
@@ -262,7 +265,7 @@
     filters.isPublic = undefined
     resetFiltersComposable()
     loadProducts()
-    showToastMessage('Filters cleared', 'info')
+    showToastMessage(toast, 'Filters cleared', 'info')
   }
 
   function goToPage(newPage: number) {
@@ -295,10 +298,10 @@
     try {
       await deleteProduct(productToDelete.value.id)
       closeDeleteModal()
-      showToastMessage('Product deleted successfully', 'success')
+      showToastMessage(toast, 'Product deleted successfully', 'success')
       loadProducts()
     } catch (e) {
-      showToastMessage('Failed to delete product', 'error')
+      showToastMessage(toast, 'Failed to delete product', 'error')
     }
   }
 
@@ -306,15 +309,15 @@
     try {
       if (selectedProduct.value) {
         await updateProduct(selectedProduct.value.id, data)
-        showToastMessage('Product updated successfully', 'success')
+        showToastMessage(toast, 'Product updated successfully', 'success')
       } else {
         await createProduct(data)
-        showToastMessage('Product created successfully', 'success')
+        showToastMessage(toast, 'Product created successfully', 'success')
       }
       closeModal()
       loadProducts()
     } catch (e) {
-      showToastMessage(selectedProduct.value ? 'Failed to update product' : 'Failed to create product', 'error')
+      showToastMessage(toast, selectedProduct.value ? 'Failed to update product' : 'Failed to create product', 'error')
     }
   }
 
@@ -328,28 +331,4 @@
     productToDelete.value = null
   }
 
-  function showToastMessage(
-    message: string,
-    type: 'success' | 'error' | 'warning' | 'info' = 'info',
-    title: string | null = null,
-    color: NotificationColor | null = null
-  ) {
-    const title_ = title || capitalize(type)
-
-    const colorMap = {
-      success: 'green',
-      error: 'red',
-      warning: 'amber',
-      info: 'blue',
-    } as const
-
-    const color_ = color || colorMap[type]
-
-    toast.add({
-      title: title_,
-      description: message,
-      color: color_,
-      timeout: 5000,
-    })
-  }
 </script>
