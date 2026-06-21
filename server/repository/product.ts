@@ -1,7 +1,7 @@
 import { prisma } from '~~/server/utils/prisma';
 import type { Product } from '~~/generated/prisma/client';
 import type { CreateProductInput, ProductQueryList, UpdateProductInput } from '~~/server/schemas/product';
-import { IProduct, ProductList } from '../types/product';
+import { IProduct, IProductList } from '../types/product';
 
 export async function createProduct(data: CreateProductInput): Promise<IProduct> {
     const product = await prisma.product.create({ data });
@@ -27,7 +27,7 @@ export async function deleteProduct(id: string): Promise<IProduct | null> {
     }
 }
 
-export async function getAllProducts(queryFilters: ProductQueryList): Promise<ProductList> {
+export async function getAllProducts(queryFilters: ProductQueryList): Promise<IProductList> {
     const filters_: any = {};
     
     queryFilters.search ? filters_.name = { contains: queryFilters.search, mode: 'insensitive' } : null;
@@ -56,7 +56,7 @@ export async function getAllProducts(queryFilters: ProductQueryList): Promise<Pr
     return {
         limit: limit,
         page: page,
-        products: await toIProductList(products),
+        products: await toIIProductList(products),
         total: total,
         totalPages: limit > 0 ? Math.ceil(total / limit) : 1
     };
@@ -87,6 +87,6 @@ async function toIProduct(product: Product): Promise<IProduct> {
     };
 }
 
-async function toIProductList(products: Product[]): Promise<IProduct[]> {
+async function toIIProductList(products: Product[]): Promise<IProduct[]> {
     return await Promise.all(products.map(toIProduct));
 }

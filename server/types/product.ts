@@ -11,7 +11,7 @@ export interface IProduct {
   updatedAt: Date;
 }
 
-export interface ProductList {
+export interface IProductList {
   products: IProduct[];
   total: number,
   page: number,

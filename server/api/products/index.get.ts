@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import { ProductQueryList, productQueryListSchema } from '~~/server/schemas/product';
 import { ListResponse } from '~~/server/types/api_response';
-import { IProduct, ProductList } from '~~/server/types/product';
+import { IProduct, IProductList } from '~~/server/types/product';
 import { getAllProducts } from '~~/server/repository/product';
 
 defineRouteMeta({
@@ -52,7 +52,7 @@ export default defineEventHandler(async (event): Promise<ListResponse<IProduct>>
     const query = getQuery(event);
     let parsed: ProductQueryList = productQueryListSchema.parse(query);
 
-    const dat: ProductList = await getAllProducts(parsed);
+    const dat: IProductList = await getAllProducts(parsed);
 
     return {
       data: dat.products,

@@ -7,4 +7,6 @@ export default defineNuxtConfig({
       openAPI: true,
     },
   },
+  modules: ['@nuxtjs/tailwindcss'],
+  css: ['~/assets/css/tailwind.css']
 })
