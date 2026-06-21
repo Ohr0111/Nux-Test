@@ -5,9 +5,9 @@ const productBaseSchema = z.object({
   name: z.string().min(1, 'Product name is required'),
   description: z.string().optional(),
   price: z.number().nonnegative('Price must be greater than 0'),
-  stock: z.number().int().nonnegative('Stock must be greater than 0'),
+  stock: z.number().int().nonnegative('Stock must be greater than or equals to 0'),
   category: z.string().min(1, 'Product category is required'),
-  imageUrl: z.string().url().optional(),
+  imageUrl: z.string().optional().nullable().transform(val => val === '' ? null : val),
   isPublic: z.boolean().default(true),
 });
 

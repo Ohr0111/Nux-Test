@@ -1,12 +1,27 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-   nitro: {
+  modules: ['@nuxt/ui'],
+  css: ['~/assets/css/main.css'],
+  typescript: {
+    strict: true,
+    typeCheck: 'build',
+  },
+  nitro: {
     experimental: {
       openAPI: true,
     },
   },
-  modules: ['@nuxtjs/tailwindcss'],
-  css: ['~/assets/css/tailwind.css']
+  vite: {
+    optimizeDeps: {
+      include: [
+        '@vue/devtools-core',
+        '@vue/devtools-kit',
+        'flowbite',
+      ],
+    },
+  },
+  features: {
+    inlineStyles: true,
+  },
 })

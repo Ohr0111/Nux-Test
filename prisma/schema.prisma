@@ -16,7 +16,7 @@ datasource db {
 model Product {
   id          String   @id @default(cuid())
   name        String
-  description String
+  description String?
   price       Float
   stock       Int
   category    String

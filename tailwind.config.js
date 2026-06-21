@@ -1,3 +1,5 @@
+import flowbitePlugin from 'flowbite/plugin'
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -6,10 +8,13 @@ export default {
     './pages/**/*.vue',
     './app.vue',
     './plugins/**/*.{js,ts}',
-    './nuxt.config.{js,ts}',
+    './node_modules/@nuxt/ui/**/*.{vue,js,ts}',
+    './node_modules/flowbite/**/*.{js,ts}',
   ],
   theme: {
     extend: {},
   },
-  plugins: [],
+  plugins: [
+    flowbitePlugin,
+  ],
 }
