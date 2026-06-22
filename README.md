@@ -1,75 +1,25 @@
-# Nuxt Minimal Starter
-
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+# Nuxt Dev Test
 
 ## Setup
 
-Make sure to install dependencies:
+### 1. Environment variables
+Create a `.env` file from `.env.example`
 
-```bash
-# npm
+### 2. Start PostgreSQL with Docker
+docker compose up -d
+
+### 3. Install dependencies
 npm install
 
-# pnpm
-pnpm install
+### 4. Setup Prisma
+npx prisma generate
+npx prisma db push
+npx prisma db seed
 
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
+### 5. Start server
 npm run dev
 
-# pnpm
-pnpm dev
+## Routes
+http://localhost:3000/
 
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+http://localhost:3000/admin/products
